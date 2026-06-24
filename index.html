@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=IM+Fell+English:ital@0;1&family=Quicksand:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ════════════════════════════════════════
+   GLOBAL
+════════════════════════════════════════ */
+:root {
+  --sky: #c8e6f5;
+  --sky-deep: #a8d4ec;
+  --sky-light: #e8f4fc;
+  --sky-pale: #f0f8fd;
+  --cloud: rgba(255,255,255,0.82);
+  --blue: #5a9ec4;
+  --blue-mid: #7ab8d8;
+  --blue-dark: #3a7a9e;
+  --blue-text: #2c6080;
+  --ink: #2a4a5e;
+  --ink-soft: #4a6a7e;
+  --stem: #7aab6e;
+  --wrap-blue: #b8d8f0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--ink);
+}
+
+/* ════════════════════════════════════════
+   PAGES
+════════════════════════════════════════ */
+.page {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+  overflow: hidden;
+}
+.page.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ════════════════════════════════════════
+   SKY BACKGROUND (shared)
+════════════════════════════════════════ */
+.sky-bg {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg,
+    #d6eefa 0%, #c2e2f5 25%, #d8eef8 55%, #e8f5fb 80%, #f0f9fd 100%
+  );
+  z-index: -3;
+  pointer-events: none;
+}
+.clouds-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  overflow: hidden;
+}
+.cloud {
+  position: absolute;
+  background: white;
+  border-radius: 50px;
+  filter: blur(1px);
+  animation: driftCloud linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+.cloud-a { width:180px;height:52px;top:8%;animation-duration:55s;animation-delay:0s;opacity:0.55; }
+.cloud-a::before{width:90px;height:70px;top:-30px;left:20px;}
+.cloud-a::after{width:70px;height:55px;top:-22px;left:80px;}
+.cloud-b { width:240px;height:60px;top:16%;animation-duration:72s;animation-delay:-20s;opacity:0.45; }
+.cloud-b::before{width:110px;height:80px;top:-36px;left:30px;}
+.cloud-b::after{width:85px;height:60px;top:-26px;left:110px;}
+.cloud-c { width:140px;height:42px;top:4%;animation-duration:48s;animation-delay:-10s;opacity:0.40; }
+.cloud-c::before{width:70px;height:60px;top:-26px;left:18px;}
+.cloud-c::after{width:55px;height:46px;top:-18px;left:60px;}
+.cloud-d { width:200px;height:55px;top:28%;animation-duration:80s;animation-delay:-35s;opacity:0.38; }
+.cloud-d::before{width:100px;height:72px;top:-32px;left:25px;}
+.cloud-d::after{width:78px;height:58px;top:-24px;left:95px;}
+.cloud-e { width:160px;height:48px;top:62%;animation-duration:65s;animation-delay:-5s;opacity:0.30; }
+.cloud-e::before{width:80px;height:65px;top:-28px;left:22px;}
+.cloud-e::after{width:62px;height:50px;top:-20px;left:72px;}
+.cloud-f { width:120px;height:38px;top:75%;animation-duration:90s;animation-delay:-42s;opacity:0.25; }
+.cloud-f::before{width:60px;height:52px;top:-22px;left:14px;}
+.cloud-f::after{width:48px;height:40px;top:-16px;left:54px;}
+@keyframes driftCloud {
+  from { transform: translateX(-340px); }
+  to   { transform: translateX(110vw); }
+}
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50% 10% 50% 10%;
+  background: rgba(255,255,255,0.6);
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(-20px) rotate(0deg) translateX(0); opacity:0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(100vh) rotate(360deg) translateX(40px); opacity:0; }
+}
+
+/* ════════════════════════════════════════
+   PAGE 1 — TAP ME
+════════════════════════════════════════ */
+#p1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: center;
+}
+.p1-label {
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  margin-bottom: 20px;
+}
+.p1-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 20vw, 160px);
+  line-height: 0.9;
+  color: var(--blue-dark);
+  letter-spacing: 6px;
+  animation: shimmerTitle 4s ease-in-out infinite;
+}
+@keyframes shimmerTitle {
+  0%, 100% { text-shadow: 0 0 10px rgba(122, 184, 216, 0.3), 0 0 20px rgba(90, 158, 196, 0); }
+  50% { text-shadow: 0 0 20px rgba(122, 184, 216, 0.8), 0 0 40px rgba(90, 158, 196, 0.5), 0 0 60px rgba(168, 212, 236, 0.3); }
+}
+.p1-big span { color: var(--blue); }
+.p1-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(16px, 3vw, 22px);
+  color: var(--ink-soft);
+  margin-top: 12px;
+  opacity: 0.7;
+}
+.tap-hint {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: bounceHint 2s ease-in-out infinite;
+}
+.tap-circle {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--blue-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--blue-mid);
+}
+.tap-circle::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(122,184,216,0.3);
+  animation: pulseRing 2s ease infinite;
+}
+@keyframes bounceHint {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.tap-hint p { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--blue-mid); }
+.p1-vline {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 1px; height: 35vh;
+  background: linear-gradient(to bottom, transparent, rgba(122,184,216,0.4), transparent);
+}
+.p1-vline.left { left: 12vw; }
+.p1-vline.right { right: 12vw; }
+.p1-corner {
+  position: absolute;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(58,122,158,0.3);
+}
+.p1-corner.tl{top:24px;left:24px;}
+.p1-corner.tr{top:24px;right:24px;}
+.p1-corner.bl{bottom:24px;left:24px;}
+.p1-corner.br{bottom:24px;right:24px;}
+
+/* ════════════════════════════════════════
+   PAGE 2 — WELCOME
+════════════════════════════════════════ */
+#p2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+.p2-eyebrow {
+  font-size: 11px; letter-spacing: 7px; text-transform: uppercase;
+  color: var(--blue-mid); margin-bottom: 16px;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.p2-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 20vw, 180px);
+  line-height: 1; color: var(--blue-dark); letter-spacing: 8px;
+  opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+}
+.p2-divider {
+  width: 60px; height: 1px; background: var(--blue-mid);
+  margin: 24px auto;
+  opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+}
+.p2-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: clamp(18px,3vw,26px);
+  color: var(--ink-soft);
+  opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+}
+.p2-click {
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(58,122,158,0.4); margin-top: 56px;
+  opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+}
+
+/* ════════════════════════════════════════
+   PAGE 3 — VERIFY
+════════════════════════════════════════ */
+#p3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.p3-card {
+  background: var(--cloud);
+  border: 1px solid rgba(122,184,216,0.35);
+  border-radius: 24px;
+  padding: 48px 40px;
+  width: 90%; max-width: 440px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(90,158,196,0.15);
+}
+.p3-card::before {
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--blue-mid),transparent);
+  border-radius:24px 24px 0 0;
+}
+.p3-icon { font-size: 32px; margin-bottom: 16px; }
+.p3-label { font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--blue-mid);margin-bottom:10px; }
+.p3-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,5vw,30px);color:var(--blue-dark);margin-bottom:8px;
+}
+.p3-desc { font-size:14px;color:var(--ink-soft);margin-bottom:32px;line-height:1.7; }
+.p3-input {
+  width:100%;
+  background:rgba(122,184,216,0.1);
+  border:1px solid rgba(122,184,216,0.3);
+  border-radius:12px;
+  padding:13px 18px;
+  color:var(--ink);
+  font-family:'Quicksand',sans-serif;
+  font-size:15px;
+  outline:none;
+  text-align:center;
+  transition:border-color 0.3s;
+  margin-bottom:14px;
+}
+.p3-input::placeholder { color:rgba(58,122,158,0.35); }
+.p3-input:focus { border-color:var(--blue-mid); }
+.p3-btn {
+  width:100%;padding:13px;
+  background:var(--blue-dark);border:none;border-radius:12px;
+  color:white;font-family:'Quicksand',sans-serif;
+  font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  cursor:pointer;transition:background 0.3s,transform 0.15s;
+}
+.p3-btn:hover{background:var(--blue);}
+.p3-btn:active{transform:scale(0.98);}
+.p3-error{font-size:13px;color:#e05555;margin-top:10px;min-height:20px;}
+
+/* ════════════════════════════════════════
+   PAGE 4 — LETTER (scrollable)
+════════════════════════════════════════ */
+#p4 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+.letter-wrap {
+  max-width: 720px;
+  width: 100%;
+  padding: 0 20px 80px;
+}
+/* Header */
+.site-header {
+  text-align: center;
+  padding: 56px 0 16px;
+  animation: fadeDown 1s ease both;
+}
+.header-eyebrow {
+  font-size:11px;letter-spacing:6px;text-transform:uppercase;
+  color:var(--blue-mid);margin-bottom:12px;
+}
+.header-title {
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(38px,8vw,64px);font-weight:300;
+  color:var(--blue-dark);line-height:1.1;
+}
+.header-rule{width:48px;height:1px;background:var(--blue-mid);margin:20px auto;opacity:0.5;}
+.header-sub{font-size:13px;color:var(--blue-mid);letter-spacing:2px;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Bouquet card */
+.bouquet-section{display:flex;justify-content:center;margin:40px 0 20px;animation:fadeUp 1s 0.3s ease both;}
+.bouquet-card {
+  background:rgba(217,236,252,0.95);
+  border-radius:32px 32px 24px 24px;
+  padding:40px 32px 32px;
+  box-shadow:0 8px 48px rgba(90,158,196,0.18),0 2px 12px rgba(90,158,196,0.10),inset 0 1px 0 rgba(255,255,255,0.9);
+  border:1px solid rgba(160,200,235,0.7);
+  max-width:380px;width:100%;text-align:center;position:relative;overflow:hidden;
+}
+.bouquet-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--blue-mid),transparent);}
+.bouquet-svg-wrap{position:relative;width:280px;height:320px;margin:0 auto;}
+.bouquet-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--blue-dark);margin-top:16px;opacity:0.7;}
+
+/* Notebook */
+.notebook {
+  background:var(--cloud);
+  border-radius:4px 4px 16px 16px;
+  box-shadow:0 4px 32px rgba(90,158,196,0.14),0 1px 6px rgba(90,158,196,0.08),inset 0 1px 0 rgba(255,255,255,0.95);
+  border:1px solid rgba(200,230,245,0.5);
+  overflow:hidden;margin:24px 0;
+  animation:fadeUp 1s 0.5s ease both;
+}
+.notebook-binding {
+  background:linear-gradient(180deg,#d0e8f5 0%,#b8d4e8 100%);
+  height:28px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.binding-rings{display:flex;gap:2px;padding:0 12px;}
+.ring {
+  width:18px;height:22px;
+  border:2.5px solid rgba(100,160,200,0.55);
+  border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  background:transparent;position:relative;
+}
+.ring::after {
+  content:'';position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);
+  width:8px;height:6px;
+  border:2px solid rgba(100,160,200,0.4);border-top:none;border-radius:0 0 50% 50%;
+}
+.profile-strip {
+  display:flex;align-items:center;gap:12px;
+  padding:16px 24px 8px;
+  border-bottom:1px solid rgba(200,230,245,0.5);
+}
+.nb-avatar {
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--sky-deep),var(--blue-mid));
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  border:2px solid white;box-shadow:0 2px 8px rgba(90,158,196,0.2);flex-shrink:0;
+}
+.profile-info{flex:1;}
+.profile-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;color:var(--blue-dark);}
+.profile-sub{font-size:11px;color:var(--blue-mid);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.btn-follow{padding:7px 18px;border-radius:20px;background:var(--blue-dark);border:none;color:white;font-family:'Quicksand',sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;cursor:default;}
+.featured-img{position:relative;width:100%;height:220px;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hashtag-strip{padding:14px 24px;border-bottom:1px solid rgba(200,230,245,0.4);}
+.hashtag-title{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;}
+.hashtags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-size:12px;color:var(--blue-dark);background:rgba(180,220,245,0.3);padding:3px 10px;border-radius:20px;border:1px solid rgba(180,220,245,0.5);}
+.letter-body{padding:32px 28px 28px;}
+.letter-salutation{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--blue-dark);margin-bottom:24px;opacity:0.8;}
+.letter-para{font-family:'IM Fell English',serif;font-size:clamp(14px,2.5vw,16px);line-height:1.95;color:var(--ink-soft);margin-bottom:22px;text-align:justify;}
+.letter-para.highlight{padding:20px 24px;background:rgba(180,220,245,0.18);border-left:2px solid var(--blue-mid);border-radius:0 8px 8px 0;font-style:italic;color:var(--blue-text);margin:28px 0;}
+.letter-para em{font-style:italic;color:var(--blue-dark);}
+.letter-divider{display:flex;align-items:center;gap:16px;margin:32px 0;}
+.letter-divider::before,.letter-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(90,158,196,0.3),transparent);}
+.divider-flower{font-size:16px;color:var(--blue-mid);}
+.letter-close{text-align:right;padding:20px 0 8px;}
+.close-phrase{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--ink-soft);line-height:1.8;}
+.close-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--blue-dark);margin-top:8px;letter-spacing:1px;}
+.engagement-strip{display:flex;align-items:center;gap:20px;padding:14px 24px;border-top:1px solid rgba(200,230,245,0.4);}
+.eng-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--blue-mid);}
+
+/* Footer quote card */
+.footer-card {
+  background:linear-gradient(135deg,var(--blue-dark),var(--blue));
+  border-radius:20px;padding:32px;text-align:center;margin:24px 0;
+  position:relative;overflow:hidden;animation:fadeUp 1s 0.8s ease both;
+}
+.footer-card::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.footer-card::after{content:'';position:absolute;bottom:-30px;left:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.footer-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,4vw,26px);color:rgba(255,255,255,0.92);line-height:1.6;position:relative;z-index:1;}
+.footer-sig{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:16px;position:relative;z-index:1;}
+.page-foot{text-align:center;padding:20px 0 40px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-mid);opacity:0.5;}
+
+/* Playlist button */
+.go-playlist-btn {
+  display:inline-flex;align-items:center;gap:10px;
+  margin:0 auto 8px;
+  padding:13px 32px;
+  background:transparent;
+  border:1.5px solid rgba(58,122,158,0.4);border-radius:12px;
+  color:var(--blue-mid);
+  font-family:'Quicksand',sans-serif;font-size:12px;font-weight:500;letter-spacing:4px;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;
+}
+.go-playlist-btn:hover{border-color:var(--blue-mid);color:var(--blue-dark);background:rgba(122,184,216,0.1);}
+.go-playlist-btn svg{width:16px;height:16px;flex-shrink:0;}
+.btn-row{text-align:center;padding:16px 0 8px;}
+
+/* ════════════════════════════════════════
+   PAGE 5 — PLAYLIST (sky blue)
+════════════════════════════════════════ */
+#p5 {
+  background:#d9ecfc;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  overflow-y:auto;
+}
+.pl-wrap{width:100%;max-width:780px;margin:0 auto;padding:0 0 60px;position:relative;}
+
+/* Navbar */
+.pl-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 32px;gap:8px;flex-wrap:wrap;}
+.pl-nav-links{display:flex;gap:16px;align-items:center;}
+.pl-back{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#5a9ec4;cursor:pointer;transition:color 0.2s;}
+.pl-back:hover{color:#2c6080;}
+.pl-back svg{width:14px;height:14px;}
+.pl-nav-link{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#5a9ec4;padding:4px 0;border-bottom:1.5px solid transparent;}
+.pl-nav-link.active{color:#2c6080;border-bottom-color:#5a9ec4;}
+.pl-nav-right{display:flex;align-items:center;gap:12px;}
+.pl-nav-name{font-size:11px;font-weight:600;letter-spacing:1px;color:#2c6080;text-transform:uppercase;text-align:right;line-height:1.3;}
+.pl-avatar{width:40px;height:40px;border-radius:50%;background:#a8d4ec;border:2px solid #c2e2f5;display:flex;align-items:center;justify-content:center;font-size:16px;}
+
+/* Vinyl area */
+.pl-main{display:grid;grid-template-columns:200px 1fr;gap:0;padding:0 32px;position:relative;}
+.pl-vinyl-side{position:relative;padding-top:20px;}
+.vinyl-container{position:relative;width:160px;height:160px;}
+.vinyl-svg{animation:spinVinyl 8s linear infinite paused;}
+.vinyl-svg.playing{animation-play-state:running;}
+@keyframes spinVinyl{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.pl-controls{display:flex;align-items:center;gap:10px;margin-top:20px;}
+.ctrl-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid #7ab8d8;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;color:#2c6080;}
+.ctrl-btn.play-btn{background:#7ab8d8;border-color:#7ab8d8;color:white;}
+.ctrl-btn:hover{background:#c2e2f5;}
+.ctrl-btn.play-btn:hover{background:#5a9ec4;}
+.ctrl-btn svg{width:16px;height:16px;}
+
+/* Playlist right */
+.pl-right{padding-left:32px;padding-top:0;}
+.pl-title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,48px);font-weight:900;color:#2c6080;letter-spacing:1px;margin-bottom:20px;line-height:1;text-transform:uppercase;}
+.pl-title span{color:#5a9ec4;}
+.song-row{display:flex;align-items:center;gap:14px;background:#c2e2f5;border-radius:14px;padding:10px 16px 10px 10px;margin-bottom:10px;cursor:pointer;transition:all 0.2s;}
+.song-row:hover{background:#b0d8f0;transform:translateX(3px);}
+.song-row.active{background:#a0d0e8;}
+.song-thumb{width:52px;height:52px;border-radius:10px;background:#7ab8d8;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.song-info{flex:1;min-width:0;}
+.song-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#1a4060;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.song-artist{font-size:11px;color:#5a9ec4;letter-spacing:1px;margin-top:2px;}
+.song-quote{font-size:10px;color:#2c6080;font-style:italic;text-align:right;max-width:140px;line-height:1.5;flex-shrink:0;}
+.pl-search-wrap{padding:20px 32px 0;}
+.pl-search{display:flex;align-items:center;background:#b8d4f0;border-radius:30px;padding:10px 20px;gap:10px;max-width:380px;}
+.pl-search svg{color:#5a9ec4;flex-shrink:0;width:16px;height:16px;}
+.pl-search-text{font-size:13px;color:#5a9ec4;font-style:italic;flex:1;}
+.pl-spotify{margin:16px 32px 0;}
+.pl-flower{position:absolute;right:0;bottom:40px;opacity:0.3;pointer-events:none;}
+
+/* ════════════════════════════════════════
+   SHARED ANIMATIONS
+════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(122,184,216,0.4);border-radius:2px;}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media(max-width:540px){
+  .pl-main{grid-template-columns:1fr;}
+  .pl-vinyl-side{display:flex;gap:20px;align-items:center;padding:0;}
+  .pl-right{padding-left:0;}
+  .pl-nav{padding:16px;}
+  .pl-search-wrap,.pl-spotify{padding-left:16px;padding-right:16px;}
+  .song-quote{display:none;}
+  .pl-title{font-size:32px;}
+  .letter-body{padding:24px 20px 20px;}
+  .binding-rings{gap:1px;}
+  .ring{width:14px;height:18px;}
+}
+</style>
+</head>
+<body>
+  <audio id="bgMusic" loop>
+  <source src="John Mayer - You're Gonna Live Forever In Me (Lyrics).mp3" type="audio/mpeg">
+</audio>
+
+<!-- ── GLOBAL SKY BG (persists all pages) ── -->
+<div class="sky-bg"></div>
+<div class="clouds-layer">
+  <div class="cloud cloud-a"></div>
+  <div class="cloud cloud-b"></div>
+  <div class="cloud cloud-c"></div>
+  <div class="cloud cloud-d"></div>
+  <div class="cloud cloud-e"></div>
+  <div class="cloud cloud-f"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 1 — TAP ME
+══════════════════════════════════════ -->
+<section id="p1" class="page active">
+  <div class="p1-vline left"></div>
+  <div class="p1-vline right"></div>
+  <span class="p1-corner tl">HBD</span>
+  <span class="p1-corner tr">2026</span>
+  <span class="p1-corner bl">🩵</span>
+  <span class="p1-corner br">Special</span>
+  <p class="p1-label">Sebuah kejutan kecil untukmu</p>
+  <h1 class="p1-big">An Epistle<br><span>Written for Time</span><br><span style="font-size:0.8em;">to Deliver</span></h1>
+  <p class="p1-sub">Beloved</p>
+  <div class="tap-hint">
+    <div class="tap-circle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+    <p>Tap untuk buka</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PAGE 2 — WELCOME
+══════════════════════════════════════ -->
+<section id="p2" class="page">
+  <p class="p2-eyebrow" id="p2Ey">Selamat datang</p>
+  <h1 class="p2-title" id="p2T">WELCOME</h1>
+  <div class="p2-divider" id="p2D"></div>
+  <p class="p2-click" id="p2C">Tap untuk lanjut</p>
+</section>
+
+<!-- ══════════════════════════════════════
+     PAGE 3 — VERIFY
+══════════════════════════════════════ -->
+<section id="p3" class="page">
+  <div class="p3-card">
+    <div class="p3-icon"></div>
+    <p class="p3-label">Verifikasi Dulu</p>
+    <h2 class="p3-title">Konfirmasi Tanggal Lahirmu</h2>
+    <p class="p3-desc">Buktikan kalo kamu beneran orang yang tepat.<br>Tulis tanggal lahirmu ya!</p>
+    <input class="p3-input" id="bdInput" type="text" placeholder="Contoh: 14 Agustus 2006">
+    <button class="p3-btn" id="submitBtn">BUKA HADIAHNYA ✦</button>
+    <p class="p3-error" id="errMsg"></p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PAGE 4 — LETTER
+══════════════════════════════════════ -->
+<section id="p4" class="page">
+  <div class="letter-wrap">
+
+    <header class="site-header">
+      <p class="header-eyebrow">A letter carried by the wind</p>
+      <h1 class="header-title">For the Sky<br>You Walk Beneath</h1>
+      <div class="header-rule"></div>
+      <p class="header-sub">written with patience · sent with love</p>
+    </header>
+
+    <!-- Bouquet -->
+    <section class="bouquet-section">
+      <div class="bouquet-card">
+        <div class="bouquet-svg-wrap">
+          <svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg" width="280" height="320">
+            <defs>
+              <radialGradient id="wrapGrad" cx="45%" cy="80%" r="70%">
+                <stop offset="0%" stop-color="#dceefa"/>
+                <stop offset="60%" stop-color="#b4d6f0"/>
+                <stop offset="100%" stop-color="#8bbde0"/>
+              </radialGradient>
+              <radialGradient id="wrapGrad2" cx="55%" cy="60%" r="55%">
+                <stop offset="0%" stop-color="#c8e4f8" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#90c4e8" stop-opacity="0.2"/>
+              </radialGradient>
+              <filter id="softBloom">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M60,310 L30,155 Q28,140 40,135 L240,135 Q252,140 250,155 L220,310 Z" fill="url(#wrapGrad)" stroke="#9ac4e0" stroke-width="1"/>
+            <path d="M72,310 L45,160 Q44,148 56,145 L224,145 Q236,148 235,160 L208,310 Z" fill="url(#wrapGrad2)"/>
+            <path d="M100,140 L78,310" stroke="#a0c8e8" stroke-width="0.8" stroke-dasharray="4,6" opacity="0.5"/>
+            <path d="M140,138 L140,310" stroke="#a0c8e8" stroke-width="0.8" stroke-dasharray="4,6" opacity="0.4"/>
+            <path d="M180,140 L202,310" stroke="#a0c8e8" stroke-width="0.8" stroke-dasharray="4,6" opacity="0.5"/>
+            <path d="M30,150 Q55,138 80,148 Q105,158 130,142 Q155,128 180,142 Q205,156 230,148 Q245,143 250,150" fill="none" stroke="#b4d4ec" stroke-width="2"/>
+            <path d="M40,165 Q70,150 90,165 L75,295 Q50,280 40,165 Z" fill="rgba(255,255,255,0.15)"/>
+            <line x1="140" y1="220" x2="100" y2="60" stroke="#7aaa6e" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="140" y1="210" x2="140" y2="45" stroke="#7aaa6e" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="140" y1="215" x2="180" y2="55" stroke="#7aaa6e" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="140" y1="220" x2="80" y2="80" stroke="#7aaa6e" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="140" y1="218" x2="200" y2="70" stroke="#7aaa6e" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="120" y1="190" x2="68" y2="100" stroke="#7aaa6e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="158" y1="192" x2="210" y2="95" stroke="#7aaa6e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="100" y1="130" x2="88" y2="110" stroke="#8abb7e" stroke-width="1.2"/>
+            <line x1="100" y1="130" x2="110" y2="115" stroke="#8abb7e" stroke-width="1.2"/>
+            <line x1="140" y1="120" x2="125" y2="100" stroke="#8abb7e" stroke-width="1.2"/>
+            <line x1="140" y1="120" x2="152" y2="104" stroke="#8abb7e" stroke-width="1.2"/>
+            <line x1="180" y1="128" x2="170" y2="108" stroke="#8abb7e" stroke-width="1.2"/>
+            <line x1="180" y1="128" x2="192" y2="112" stroke="#8abb7e" stroke-width="1.2"/>
+            <g filter="url(#softBloom)" opacity="0.95">
+              <g transform="translate(68,100)"><circle cx="0" cy="0" r="5.5" fill="white" stroke="#d8eef8" stroke-width="0.5"/><circle cx="9" cy="-4" r="4.5" fill="white"/><circle cx="-8" cy="-5" r="4" fill="white"/><circle cx="4" cy="-10" r="5" fill="white"/><circle cx="-4" cy="-13" r="4" fill="white"/><circle cx="13" cy="-9" r="3.5" fill="white"/><circle cx="-13" cy="-2" r="3.5" fill="white"/><circle cx="0" cy="-18" r="4" fill="white"/><circle cx="8" cy="-17" r="3" fill="white"/><circle cx="0" cy="0" r="1.5" fill="#fce9b0"/><circle cx="9" cy="-4" r="1.2" fill="#fce9b0"/><circle cx="-8" cy="-5" r="1.2" fill="#fce9b0"/><circle cx="4" cy="-10" r="1.4" fill="#fce9b0"/></g>
+              <g transform="translate(80,78)"><circle cx="0" cy="0" r="4.5" fill="white"/><circle cx="8" cy="-3" r="4" fill="white"/><circle cx="-6" cy="-4" r="3.5" fill="white"/><circle cx="3" cy="-9" r="4" fill="white"/><circle cx="-2" cy="-14" r="3" fill="white"/><circle cx="10" cy="-10" r="3" fill="white"/><circle cx="0" cy="0" r="1.3" fill="#fce9b0"/><circle cx="8" cy="-3" r="1.1" fill="#fce9b0"/></g>
+              <g transform="translate(110,60)"><circle cx="0" cy="0" r="5.5" fill="white" stroke="#d8eef8" stroke-width="0.5"/><circle cx="10" cy="-5" r="5" fill="white"/><circle cx="-9" cy="-6" r="4.5" fill="white"/><circle cx="4" cy="-12" r="5" fill="white"/><circle cx="-3" cy="-17" r="4" fill="white"/><circle cx="13" cy="-12" r="3.5" fill="white"/><circle cx="-14" cy="-2" r="3.5" fill="white"/><circle cx="0" cy="-22" r="4" fill="white"/><circle cx="9" cy="-20" r="3.5" fill="white"/><circle cx="-7" cy="-21" r="3" fill="white"/><circle cx="0" cy="0" r="1.5" fill="#fce9b0"/><circle cx="10" cy="-5" r="1.3" fill="#fce9b0"/><circle cx="4" cy="-12" r="1.4" fill="#fce9b0"/></g>
+              <g transform="translate(140,42)"><circle cx="0" cy="0" r="6" fill="white" stroke="#d8eef8" stroke-width="0.5"/><circle cx="11" cy="-4" r="5" fill="white"/><circle cx="-10" cy="-5" r="5" fill="white"/><circle cx="5" cy="-12" r="5.5" fill="white"/><circle cx="-5" cy="-14" r="4.5" fill="white"/><circle cx="14" cy="-11" r="4" fill="white"/><circle cx="-15" cy="-3" r="4" fill="white"/><circle cx="0" cy="-20" r="5" fill="white"/><circle cx="10" cy="-19" r="4" fill="white"/><circle cx="-9" cy="-21" r="3.5" fill="white"/><circle cx="0" cy="-27" r="4" fill="white"/><circle cx="0" cy="0" r="1.6" fill="#fce9b0"/><circle cx="5" cy="-12" r="1.5" fill="#fce9b0"/><circle cx="0" cy="-20" r="1.4" fill="#fce9b0"/></g>
+              <g transform="translate(172,55)"><circle cx="0" cy="0" r="5.5" fill="white" stroke="#d8eef8" stroke-width="0.5"/><circle cx="9" cy="-5" r="5" fill="white"/><circle cx="-10" cy="-5" r="4.5" fill="white"/><circle cx="4" cy="-12" r="5" fill="white"/><circle cx="-3" cy="-17" r="4" fill="white"/><circle cx="13" cy="-11" r="3.5" fill="white"/><circle cx="-13" cy="-2" r="3.5" fill="white"/><circle cx="0" cy="-21" r="4" fill="white"/><circle cx="0" cy="0" r="1.5" fill="#fce9b0"/><circle cx="4" cy="-12" r="1.3" fill="#fce9b0"/></g>
+              <g transform="translate(200,72)"><circle cx="0" cy="0" r="4.5" fill="white"/><circle cx="8" cy="-3" r="4" fill="white"/><circle cx="-7" cy="-4" r="3.5" fill="white"/><circle cx="3" cy="-9" r="4" fill="white"/><circle cx="-2" cy="-13" r="3" fill="white"/><circle cx="9" cy="-10" r="3" fill="white"/><circle cx="0" cy="0" r="1.3" fill="#fce9b0"/></g>
+              <g transform="translate(212,97)"><circle cx="0" cy="0" r="5.5" fill="white" stroke="#d8eef8" stroke-width="0.5"/><circle cx="9" cy="-4" r="4.5" fill="white"/><circle cx="-8" cy="-5" r="4" fill="white"/><circle cx="4" cy="-10" r="5" fill="white"/><circle cx="-4" cy="-13" r="4" fill="white"/><circle cx="13" cy="-9" r="3.5" fill="white"/><circle cx="-12" cy="-2" r="3.5" fill="white"/><circle cx="0" cy="-18" r="4" fill="white"/><circle cx="0" cy="0" r="1.5" fill="#fce9b0"/><circle cx="4" cy="-10" r="1.3" fill="#fce9b0"/></g>
+              <g transform="translate(92,48)"><circle cx="0" cy="0" r="4" fill="white"/><circle cx="7" cy="-3" r="3.5" fill="white"/><circle cx="-5" cy="-4" r="3" fill="white"/><circle cx="2" cy="-8" r="3.5" fill="white"/><circle cx="-3" cy="-12" r="3" fill="white"/><circle cx="0" cy="0" r="1.2" fill="#fce9b0"/></g>
+              <g transform="translate(190,44)"><circle cx="0" cy="0" r="4" fill="white"/><circle cx="6" cy="-3" r="3.5" fill="white"/><circle cx="-5" cy="-4" r="3" fill="white"/><circle cx="2" cy="-8" r="3.5" fill="white"/><circle cx="-2" cy="-12" r="3" fill="white"/><circle cx="0" cy="0" r="1.2" fill="#fce9b0"/></g>
+              <g transform="translate(58,118)"><circle cx="0" cy="0" r="4" fill="white"/><circle cx="7" cy="-2" r="3.5" fill="white"/><circle cx="-4" cy="-5" r="3" fill="white"/><circle cx="2" cy="-8" r="3" fill="white"/></g>
+              <g transform="translate(222,115)"><circle cx="0" cy="0" r="4" fill="white"/><circle cx="-7" cy="-2" r="3.5" fill="white"/><circle cx="4" cy="-5" r="3" fill="white"/><circle cx="-2" cy="-8" r="3" fill="white"/></g>
+            </g>
+            <path d="M105,148 Q140,138 175,148 Q160,160 140,155 Q120,160 105,148 Z" fill="#aad4f0" opacity="0.8"/>
+            <path d="M140,148 L115,175 Q112,180 118,178 L140,163 L162,178 Q168,180 165,175 Z" fill="#90c0e8" opacity="0.75"/>
+            <ellipse cx="140" cy="149" rx="8" ry="6" fill="#c2dff5" opacity="0.9"/>
+            <g opacity="0.5">
+              <text x="48" y="88" font-size="10" fill="#b0d8f8">✦</text>
+              <text x="224" y="82" font-size="8" fill="#b0d8f8">✦</text>
+              <text x="136" y="26" font-size="8" fill="#c0e0f8">✦</text>
+              <text x="58" y="50" font-size="6" fill="#c0e0f8">✦</text>
+              <text x="210" y="46" font-size="6" fill="#c0e0f8">✦</text>
+            </g>
+          </svg>
+        </div>
+        <p class="bouquet-label">Baby's Breath — wrapped in the gentlest blue 🩵</p>
+      </div>
+    </section>
+
+    <!-- Notebook / Letter -->
+    <article class="notebook">
+      <div class="notebook-binding">
+        <div class="binding-rings">
+        </div>
+      </div>
+      <div class="profile-strip">
+        <div class="nb-avatar">🌸</div>
+        <div class="profile-info">
+          <p class="profile-name">A quiet heart</p>
+          <p class="profile-sub">a letter</p>
+        </div>
+        <div class="btn-follow">✦</div>
+      </div>
+      <div class="featured-img">
+        <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" width="100%" height="220">
+          <defs>
+            <radialGradient id="skyFeat" cx="50%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#e8f4fc"/><stop offset="100%" stop-color="#a8d0ec"/>
+            </radialGradient>
+          </defs>
+          <rect width="600" height="220" fill="url(#skyFeat)"/>
+          <ellipse cx="100" cy="60" rx="70" ry="28" fill="rgba(255,255,255,0.7)"/>
+          <ellipse cx="80" cy="50" rx="45" ry="35" fill="rgba(255,255,255,0.6)"/>
+          <ellipse cx="130" cy="48" rx="40" ry="30" fill="rgba(255,255,255,0.55)"/>
+          <ellipse cx="480" cy="45" rx="80" ry="26" fill="rgba(255,255,255,0.65)"/>
+          <ellipse cx="460" cy="36" rx="50" ry="32" fill="rgba(255,255,255,0.6)"/>
+          <ellipse cx="510" cy="34" rx="44" ry="28" fill="rgba(255,255,255,0.5)"/>
+          <ellipse cx="300" cy="80" rx="60" ry="22" fill="rgba(255,255,255,0.45)"/>
+          <g transform="translate(300,140)">
+            <line x1="0" y1="0" x2="0" y2="-80" stroke="#8abb7e" stroke-width="2"/>
+            <line x1="0" y1="-20" x2="-30" y2="-60" stroke="#8abb7e" stroke-width="1.5"/>
+            <line x1="0" y1="-20" x2="30" y2="-60" stroke="#8abb7e" stroke-width="1.5"/>
+            <line x1="-30" y1="-60" x2="-42" y2="-78" stroke="#8abb7e" stroke-width="1.2"/>
+            <line x1="-30" y1="-60" x2="-18" y2="-78" stroke="#8abb7e" stroke-width="1.2"/>
+            <line x1="30" y1="-60" x2="18" y2="-78" stroke="#8abb7e" stroke-width="1.2"/>
+            <line x1="30" y1="-60" x2="42" y2="-78" stroke="#8abb7e" stroke-width="1.2"/>
+            <circle cx="0" cy="-80" r="5" fill="white"/>
+            <circle cx="-42" cy="-80" r="4.5" fill="white"/>
+            <circle cx="-18" cy="-80" r="4.5" fill="white"/>
+            <circle cx="18" cy="-80" r="4.5" fill="white"/>
+            <circle cx="42" cy="-80" r="4.5" fill="white"/>
+            <circle cx="-30" cy="-60" r="5.5" fill="white"/>
+            <circle cx="30" cy="-60" r="5.5" fill="white"/>
+          </g>
+          <text x="300" y="200" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="rgba(90,140,180,0.5)">somewhere between the clouds, a letter flies</text>
+        </svg>
+      </div>
+      <div class="hashtag-strip">
+        <div class="hashtags">
+    
+        </div>
+      </div>
+      <div class="letter-body">
+        <p class="letter-salutation">To you, Aldo —</p>
+        <p class="letter-para">I have made peace with silence, for love, in its truest form, has never been a loud thing. It moves like evening air — unseen, yet certain in its touch.</p>
+        <p class="letter-para">Once, I believed warmth was enough. I mistook passing seasons for permanence, borrowed light for something meant to endure. Time, the honest teacher, corrected me gently: that what is real does not arrive in fragments, nor does it leave without reason.</p>
+        <div class="letter-divider"><span class="divider-flower">✦</span></div>
+        <p class="letter-para highlight">And then — you appeared again, not as a promise, but as a reminder. Like the moon returning to a familiar sky, asking nothing, yet changing the tide of my heart.</p>
+        <p class="letter-para">I did not resist you. I did not cling. I simply loved — as one loves a rare book found twice in a lifetime, knowing its value even when it must be returned to the shelf. There was never foolishness in that. Only reverence.</p>
+        <p class="letter-para">You walk now beneath wider horizons, Aldo, shaped by distance, polished by becoming. I trust the man time is carving you into — for what is formed slowly, rarely forgets where it began.</p>
+        <div class="letter-divider"><span class="divider-flower">🌬</span></div>
+        <p class="letter-para">This is not the voice of memory. Memory rushes, begs, repeats itself. This is <em>feeling</em> — patient as the sea, holding its depth without announcing its storms.</p>
+        <p class="letter-para highlight">You remain in me like a constellation half-drawn — not lost, not complete, waiting for the sky to finish its design.</p>
+        <p class="letter-para">So go, follow the long roads meant for you. What is destined does not fear distance; it travels through years and arrives whole.</p>
+        <p class="letter-para">I, too, remain in motion — not waiting at the door of yesterday, but building the house that will one day receive what returns with certainty.</p>
+        <div class="letter-divider"><span class="divider-flower">✦</span></div>
+        <p class="letter-para">If fate chooses to write us again, you will not come as a question, nor as a memory — but as the quiet answer time was always preparing.</p>
+        <p class="letter-para">Until that hour, I release this letter into the hands of the unseen, trusting the current, honoring the tide.</p>
+        <p class="letter-para" style="text-align:center;font-style:italic;font-size:17px;color:var(--blue-dark);letter-spacing:0.5px;">For what belongs<br>will always recognize its shore.</p>
+        <div class="letter-close">
+          <p class="close-phrase">with love that needs no announcement,</p>
+          <p class="close-name">— Always, Me 🩵</p>
+        </div>
+      </div>
+      <div class="engagement-strip">
+
+      </div>
+    </article>
+
+    <!-- Footer quote -->
+    <div class="footer-card">
+      <p class="footer-quote">"What belongs will always recognize its shore."</p>
+      <p class="footer-sig">✦ a letter for you ✦</p>
+    </div>
+
+    <!-- Playlist button -->
+    <div class="btn-row">
+      <button class="go-playlist-btn" id="goPlaylist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+        </svg>
+        PLAYLIST FOR YOU ♫
+      </button>
+    </div>
+
+    <p class="page-foot">written with patience · carried by the wind · 2025</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PAGE 5 — PLAYLIST
+══════════════════════════════════════ -->
+<section id="p5" class="page">
+  <div class="pl-wrap">
+
+    <nav class="pl-nav">
+      <div class="pl-nav-links">
+        <span class="pl-back" id="backToLetter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          BACK
+        </span>
+        <span class="pl-nav-link active">PLAYLIST</span>
+      </div>
+      <div class="pl-nav-right">
+        <div class="pl-nav-name">FOR<br>YOU</div>
+      </div>
+    </nav>
+
+    <div class="pl-main">
+      <!-- Vinyl -->
+      <div class="pl-vinyl-side">
+        <div class="vinyl-container">
+          <svg class="vinyl-svg" id="vinylSvg" viewBox="0 0 160 160" width="160" height="160">
+            <circle cx="80" cy="80" r="78" fill="#1a1a1a"/>
+            <circle cx="80" cy="80" r="72" fill="#222"/>
+            <circle cx="80" cy="80" r="62" fill="none" stroke="#2a2a2a" stroke-width="4"/>
+            <circle cx="80" cy="80" r="54" fill="none" stroke="#2a2a2a" stroke-width="3"/>
+            <circle cx="80" cy="80" r="46" fill="none" stroke="#2a2a2a" stroke-width="3"/>
+            <circle cx="80" cy="80" r="38" fill="none" stroke="#2a2a2a" stroke-width="2.5"/>
+            <circle cx="80" cy="80" r="30" fill="none" stroke="#2a2a2a" stroke-width="2"/>
+            <path d="M20,80 Q50,70 80,80 Q110,90 140,80" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="12"/>
+            <circle cx="80" cy="80" r="22" fill="#8a9a78"/>
+            <circle cx="80" cy="80" r="14" fill="#c8cdb8"/>
+            <circle cx="80" cy="80" r="4" fill="#3d4a2e"/>
+            <text x="80" y="76" text-anchor="middle" font-size="5" fill="#3d4a2e" font-family="serif" font-style="italic">for</text>
+            <text x="80" y="85" text-anchor="middle" font-size="6" fill="#3d4a2e" font-family="serif" font-weight="bold">ALDO</text>
+          </svg>
+          <!-- Tonearm -->
+          <svg style="position:absolute;top:0;left:0;pointer-events:none;" viewBox="0 0 160 160" width="160" height="160">
+            <line x1="145" y1="12" x2="95" y2="78" stroke="#8a9a78" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="145" cy="12" r="6" fill="#6b7a5e"/>
+            <circle cx="93" cy="80" r="4" fill="#6b7a5e"/>
+          </svg>
+        </div>
+        <div class="pl-controls">
+          <button class="ctrl-btn" id="pauseBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="ctrl-btn play-btn" id="playBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Songs -->
+      <div class="pl-right">
+        <h2 class="pl-title">PLAY<span>LIST</span>!</h2>
+
+        <div class="song-row" data-spotify="3hEfpBHxgieRLz4t3kLNEg">
+          <div class="song-thumb">🎵</div>
+          <div class="song-info">
+            <div class="song-title">About You</div>
+            <div class="song-artist">The 1975</div>
+          </div>
+          <div class="song-quote">"YOU WERE COOL AND I WERE JUST THINKING ABOUT YOU"</div>
+        </div>
+
+        <div class="song-row" data-spotify="4B3DEANIvod8552CbwftCG">
+          <div class="song-thumb">🌙</div>
+          <div class="song-info">
+            <div class="song-title">Sampai Jadi Debu</div>
+            <div class="song-artist">Banda Neira</div>
+          </div>
+          <div class="song-quote">"SAMPAI JADI DEBU, KAU TETAP DI SINI"</div>
+        </div>
+
+        <div class="song-row" data-spotify="5pvlSx0s2w3nKuyfrFnYBZ">
+          <div class="song-thumb">🔥</div>
+          <div class="song-info">
+            <div class="song-title">To The Bone</div>
+            <div class="song-artist">Pamungkas</div>
+          </div>
+          <div class="song-quote">"I LOVE YOU TO THE BONE"</div>
+        </div>
+
+        <div class="song-row" data-spotify="51lPx6ZCSalL2kvSrDUyJc">
+          <div class="song-thumb">✨</div>
+          <div class="song-info">
+            <div class="song-title">You're Gonna Live Forever In Me</div>
+            <div class="song-artist">John Mayer</div>
+          </div>
+          <div class="song-quote">"YOU'RE GONNA LIVE FOREVER IN ME"</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Spotify embed -->
+    <div class="pl-spotify">
+      <iframe id="plSpotify" style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/3hRV0jL3vUpRrcy398teAU?utm_source=generator&theme=0"
+        width="100%" height="80" frameBorder="0"
+        allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture"
+        loading="lazy"></iframe>
+    </div>
+
+    <!-- Decorative flower -->
+    <div class="pl-flower">
+      <svg viewBox="0 0 120 140" width="120" height="140">
+        <path d="M60,140 Q55,110 50,90" stroke="#6b7a5e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M60,140 Q65,108 72,88" stroke="#6b7a5e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M60,140 Q48,115 38,95" stroke="#6b7a5e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M52,115 Q40,108 38,95 Q50,100 52,115Z" fill="#8a9a78"/>
+        <path d="M65,112 Q78,104 80,92 Q68,98 65,112Z" fill="#8a9a78"/>
+        <circle cx="50" cy="88" r="12" fill="#d8dcc8" stroke="#b8bfa8" stroke-width="1"/>
+        <circle cx="50" cy="88" r="5" fill="#c8cdb8"/>
+        <circle cx="72" cy="85" r="10" fill="#d8dcc8" stroke="#b8bfa8" stroke-width="1"/>
+        <circle cx="72" cy="85" r="4" fill="#c8cdb8"/>
+        <circle cx="38" cy="92" r="9" fill="#d8dcc8" stroke="#b8bfa8" stroke-width="1"/>
+        <circle cx="38" cy="92" r="3.5" fill="#c8cdb8"/>
+        <ellipse cx="50" cy="76" rx="4" ry="7" fill="#e8ede0" transform="rotate(0,50,88)"/>
+        <ellipse cx="50" cy="76" rx="4" ry="7" fill="#e8ede0" transform="rotate(60,50,88)"/>
+        <ellipse cx="50" cy="76" rx="4" ry="7" fill="#e8ede0" transform="rotate(120,50,88)"/>
+        <ellipse cx="50" cy="76" rx="4" ry="7" fill="#e8ede0" transform="rotate(180,50,88)"/>
+        <ellipse cx="50" cy="76" rx="4" ry="7" fill="#e8ede0" transform="rotate(240,50,88)"/>
+        <ellipse cx="50" cy="76" rx="4" ry="7" fill="#e8ede0" transform="rotate(300,50,88)"/>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const pages = ['p1','p2','p3','p4','p5'];
+  let cur = 0;
+
+  function goTo(n) {
+    document.getElementById(pages[cur]).classList.remove('active');
+    const next = document.getElementById(pages[n]);
+    next.classList.add('active');
+    cur = n;
+    if (n === 3 || n === 4) next.scrollTop = 0;
+  }
+
+  // P1 tap → P2
+document.getElementById('p1').addEventListener('click', () => {
+    const music = document.getElementById('bgMusic');
+
+    if (music.paused) {
+        music.play();
+    }
+
+    spawnPetals(window.innerWidth/2, window.innerHeight/2, 12);
+    goTo(1);
+    resetP2();
+});
+
+  // P2 tap → P3
+  document.getElementById('p2').addEventListener('click', () => goTo(2));
+
+  // P3 submit
+  document.getElementById('submitBtn').addEventListener('click', checkDate);
+  document.getElementById('bdInput').addEventListener('keydown', e => { if(e.key==='Enter') checkDate(); });
+
+  function checkDate() {
+    const v = document.getElementById('bdInput').value.trim();
+    const ok = ['25 juni 2007','25/06/2007','25-06-2007','25 june 2007','25 Juni 2007'];
+    if (ok.includes(v.toLowerCase())) {
+      spawnPetals(window.innerWidth/2, window.innerHeight/2, 16);
+      goTo(3);
+    } else {
+      const err = document.getElementById('errMsg');
+      err.textContent = 'Hmm, belum tepat. Coba lagi ya!';
+      const inp = document.getElementById('bdInput');
+      inp.style.borderColor='#e05555';
+      setTimeout(()=>{ inp.style.borderColor=''; err.textContent=''; }, 1800);
+    }
+  }
+
+  // P4 → P5 playlist
+  document.getElementById('goPlaylist').addEventListener('click', e => {
+    e.stopPropagation(); goTo(4);
+  });
+
+  // P5 → P4 back
+  document.getElementById('backToLetter').addEventListener('click', () => goTo(3));
+
+  // P2 animation reset
+  function resetP2() {
+    ['p2Ey','p2T','p2D','p2S','p2C'].forEach(id => {
+      const el = document.getElementById(id);
+      el.style.animation='none'; el.offsetHeight; el.style.animation='';
+    });
+  }
+
+  // Song rows
+  document.querySelectorAll('.song-row').forEach(row => {
+    row.addEventListener('click', () => {
+      document.querySelectorAll('.song-row').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      document.getElementById('plSpotify').src =
+        `https://open.spotify.com/embed/track/${row.dataset.spotify}?utm_source=generator&theme=0`;
+      document.getElementById('vinylSvg').classList.add('playing');
+    });
+  });
+
+  document.getElementById('playBtn').addEventListener('click', () =>
+    document.getElementById('vinylSvg').classList.add('playing'));
+  document.getElementById('pauseBtn').addEventListener('click', () =>
+    document.getElementById('vinylSvg').classList.remove('playing'));
+
+  // Floating petals
+  function spawnPetals(cx, cy, n) {
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const hue = Math.random() > 0.5;
+        p.style.cssText = `
+          left:${cx + (Math.random()-0.5)*200}px;
+          top:${cy}px;
+          width:${6+Math.random()*6}px;
+          height:${9+Math.random()*8}px;
+          background:rgba(${hue?'200,230,250':'255,255,255'},${0.4+Math.random()*0.3});
+          animation-duration:${6+Math.random()*8}s;
+          animation-delay:0s;
+          transform:rotate(${Math.random()*360}deg);
+        `;
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(), 14000);
+      }, i * 120);
+    }
+  }
+
+  // Ambient petals
+  setInterval(() => {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left:${Math.random()*100}vw;top:-20px;
+      width:${6+Math.random()*6}px;height:${9+Math.random()*8}px;
+      background:rgba(${Math.random()>.5?'200,230,250':'255,255,255'},${0.35+Math.random()*0.25});
+      animation-duration:${10+Math.random()*12}s;
+      animation-delay:0s;
+      transform:rotate(${Math.random()*360}deg);
+      border-radius:${Math.random()>.5?'50% 10% 50% 10%':'50%'};
+    `;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 24000);
+  }, 2500);
+</script>
+</body>
+</html>
